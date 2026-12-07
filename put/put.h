@@ -13,10 +13,11 @@
 #ifndef PUT_H
 # define PUT_H
 
-void	put_char(char c);
-void	put_string(char *str);
-void	put_pointer(void *ptr);
-void	put_int(int num);
-void	put_uint(unsigned int num);
+unsigned int	put_char(char c);
+unsigned int	put_string(char *str);
+unsigned int	put_uint(unsigned int num);
+unsigned int	put_int(int num);
+unsigned int	put_base(unsigned long num,
+					const char *base, unsigned int base_len);
 
 #endif
