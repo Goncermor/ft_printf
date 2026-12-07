@@ -1,5 +1,5 @@
 TODO.md
 **/*.o
 **/*.a
-main.c
 a.out
+.vscode/
