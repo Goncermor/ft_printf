@@ -6,7 +6,7 @@ RM = rm -f
 AR = ar
 ARFLAGS = rvs
 
-SRCS = ft_printf.c put/put.c
+SRCS = ft_printf.c put/put_char.c put/put_base.c put/put_int.c put/put_pointer.c put/put_string.c
 OBJS = ${SRCS:.c=.o}
 
 all: ${NAME}
