@@ -78,4 +78,5 @@ cc -Wall -Wextra -Werror main.c libftprintf.a -o test
 
 ## AI Usage
 
-AI assistance was used to organize the README.
+- Readme Writing
+- Research about the printf function
