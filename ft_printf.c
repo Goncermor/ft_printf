@@ -15,55 +15,59 @@
 #include <unistd.h>
 #include "put/put.h"
 
-static int	put_conversion(char flag, va_list vargs)
+static int	convert_flag(char flag, va_list vargs)
 {
 	if (flag == '%')
 		return (put_char('%'));
 	else if (flag == 'c')
 		return (put_char(va_arg(vargs, int)));
 	else if (flag == 's')
-		put_string(va_arg(vargs, char *));
+		return (put_string(va_arg(vargs, char *)));
 	else if (flag == 'i' || flag == 'd')
-		put_int(va_arg(vargs, int));
+		return (put_int(va_arg(vargs, int)));
 	else if (flag == 'u')
-		put_uint(va_arg(vargs, unsigned int));
+		return (put_uint(va_arg(vargs, unsigned int)));
 	else if (flag == 'x')
-		put_base(va_arg(vargs, unsigned long), "0123456789abcdef", 16);
+		return (put_base(va_arg(vargs, unsigned int), "0123456789abcdef", 16));
 	else if (flag == 'X')
-		put_base(va_arg(vargs, unsigned long), "0123456789ABCDEF", 16);
+		return (put_base(va_arg(vargs, unsigned int), "0123456789ABCDEF", 16));
 	else if (flag == 'p')
+		return (put_pointer(va_arg(vargs, void *)));
+	return (-1);
+}
+
+static int	search_flag(char *str, va_list vargs)
+{
+	unsigned int	len;
+	int				temp;
+
+	len = 0;
+	while (*str != '\0')
 	{
-		put_string("0x");
-		return (put_base((unsigned long)va_arg(vargs, void *),
-				"0123456789abcdef", 16));
+		if (*str == '%')
+		{
+			str++;
+			temp = convert_flag(*str, vargs);
+			if (temp == -1)
+				return (-1);
+			len += temp;
+		}
+		else
+			len += put_char(*str);
+		str++;
 	}
-	else
-		return (-1);
+	return (len);
 }
 
 int	ft_printf(const char *str, ...)
 {
 	va_list			vargs;
 	unsigned long	len;
-	unsigned long	temp;
 
-	len = 0;
+	if (str == NULL)
+		return (-1);
 	va_start(vargs, str);
-	while (*str != '\0')
-	{
-		if (*str == '%')
-		{
-			str++;
-			while (*str == ' ')
-				str++;
-			temp = put_conversion(*str, vargs);
-			if (temp == -1)
-				return (-1);
-			len += temp;
-			str++;
-		}
-		putchar(*str);
-		str++;
-	}
-	return (0);
+	len = search_flag((char *)str, vargs);
+	va_end(vargs);
+	return (len);
 }

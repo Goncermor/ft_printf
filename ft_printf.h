@@ -13,6 +13,10 @@
 #ifndef FT_PRINTF_H
 # define FT_PRINTF_H
 
+/// @brief Prints formatted output to the standard output stream.
+/// @param str The format string.
+/// @param ... The variable arguments to be formatted.
+/// @return The number of characters printed, or -1 if an error occurs.
 int	ft_printf(const char *str, ...);
 
 #endif
