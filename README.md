@@ -10,6 +10,14 @@ The objective is to reproduce its formatting behavior using `write` and variadic
 int	ft_printf(const char *format, ...);
 ```
 
+## Chosen Algorithm
+
+Missing !
+
+## Data Structure Choices
+
+Missing !
+
 ## Conversions
 
 The following conversions are supported:
